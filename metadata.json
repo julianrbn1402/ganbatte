@@ -1,0 +1,5 @@
+{
+  "name": "Ganbatte",
+  "description": "Aplikasi untuk melaporkan dan memantau Hour Meter (HM) unit, MF Macro, MF Micro, dan Jumlah Hauler.",
+  "requestFramePermissions": []
+}

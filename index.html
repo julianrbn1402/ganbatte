@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ganbatte</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Simple fade-in animation */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      /* Ganbatte Logo Animation */
+      .ganbatte-logo .ganbatte-logo__sun {
+        /* Start position: below the horizon and slightly smaller */
+        transform: translateY(8px) scale(0.9);
+        transform-origin: 50% 50%;
+        opacity: 0;
+        animation: sun-rise 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards;
+      }
+
+      .ganbatte-logo .ganbatte-logo__rays path {
+        opacity: 0;
+        transform-origin: center;
+        /* Animation for each ray */
+        animation: ray-shine 0.8s ease-out forwards;
+      }
+
+      /* Stagger the ray animations to appear after the sun has risen */
+      .ganbatte-logo .ganbatte-logo__rays path:nth-child(1) { animation-delay: 1.2s; } /* Top */
+      .ganbatte-logo .ganbatte-logo__rays path:nth-child(2) { animation-delay: 1.4s; } /* Top-right */
+      .ganbatte-logo .ganbatte-logo__rays path:nth-child(3) { animation-delay: 1.4s; } /* Top-left */
+
+      @keyframes sun-rise {
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes ray-shine {
+        from {
+          opacity: 0;
+          /* Rays grow outwards */
+          transform: scale(0.5);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-amber-50">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
